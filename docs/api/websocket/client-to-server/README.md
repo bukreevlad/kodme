@@ -36,6 +36,10 @@
 - [channel-profile.md](./channel-profile.md) — медиа канала.
 - [invites.md](./invites.md) — приглашения.
 - [broadcasts.md](./broadcasts.md) — трансляции.
+- [videos.md](./videos.md) — видео (библиотека).
+- [video-playlists.md](./video-playlists.md) — плейлисты видео.
+- [music.md](./music.md) — треки (библиотека).
+- [music-playlists.md](./music-playlists.md) — музыкальные плейлисты.
 - [broadcasts-members.md](./broadcasts-members.md) — участники трансляций.
 - [meets.md](./meets.md) — конференции.
 - [meets-members.md](./meets-members.md) — участники конференций.

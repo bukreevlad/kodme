@@ -19,6 +19,14 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+ALTER TABLE IF EXISTS ONLY public.videos DROP CONSTRAINT IF EXISTS videos_foreign_thumbnail_document_id;
+ALTER TABLE IF EXISTS ONLY public.videos DROP CONSTRAINT IF EXISTS videos_foreign_owner_id;
+ALTER TABLE IF EXISTS ONLY public.videos DROP CONSTRAINT IF EXISTS videos_foreign_document_id;
+ALTER TABLE IF EXISTS ONLY public.videos DROP CONSTRAINT IF EXISTS videos_foreign_broadcast_id;
+ALTER TABLE IF EXISTS ONLY public.video_playlists_items DROP CONSTRAINT IF EXISTS video_playlists_items_foreign_video_id;
+ALTER TABLE IF EXISTS ONLY public.video_playlists_items DROP CONSTRAINT IF EXISTS video_playlists_items_foreign_playlist_id;
+ALTER TABLE IF EXISTS ONLY public.video_playlists DROP CONSTRAINT IF EXISTS video_playlists_foreign_thumbnail_document_id;
+ALTER TABLE IF EXISTS ONLY public.video_playlists DROP CONSTRAINT IF EXISTS video_playlists_foreign_owner_id;
 ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_foreign_role_id;
 ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_foreign_avatar_document_id;
 ALTER TABLE IF EXISTS ONLY public.user_updates DROP CONSTRAINT IF EXISTS user_updates_foreign_user_id;
@@ -33,6 +41,12 @@ ALTER TABLE IF EXISTS ONLY public.read_states DROP CONSTRAINT IF EXISTS read_sta
 ALTER TABLE IF EXISTS ONLY public.read_states DROP CONSTRAINT IF EXISTS read_states_foreign_entity_id;
 ALTER TABLE IF EXISTS ONLY public.reactions DROP CONSTRAINT IF EXISTS reactions_foreign_author_id;
 ALTER TABLE IF EXISTS ONLY public.photoalbums DROP CONSTRAINT IF EXISTS photoalbums_foreign_author_id;
+ALTER TABLE IF EXISTS ONLY public.music_tracks DROP CONSTRAINT IF EXISTS music_tracks_foreign_owner_id;
+ALTER TABLE IF EXISTS ONLY public.music_tracks DROP CONSTRAINT IF EXISTS music_tracks_foreign_document_id;
+ALTER TABLE IF EXISTS ONLY public.music_playlists_items DROP CONSTRAINT IF EXISTS music_playlists_items_foreign_track_id;
+ALTER TABLE IF EXISTS ONLY public.music_playlists_items DROP CONSTRAINT IF EXISTS music_playlists_items_foreign_playlist_id;
+ALTER TABLE IF EXISTS ONLY public.music_playlists DROP CONSTRAINT IF EXISTS music_playlists_foreign_thumbnail_document_id;
+ALTER TABLE IF EXISTS ONLY public.music_playlists DROP CONSTRAINT IF EXISTS music_playlists_foreign_owner_id;
 ALTER TABLE IF EXISTS ONLY public.messages DROP CONSTRAINT IF EXISTS messages_foreign_sticker_document_id;
 ALTER TABLE IF EXISTS ONLY public.messages DROP CONSTRAINT IF EXISTS messages_foreign_reply_to_message_id;
 ALTER TABLE IF EXISTS ONLY public.messages DROP CONSTRAINT IF EXISTS messages_foreign_forwarded_to_message_id;
@@ -84,8 +98,20 @@ ALTER TABLE IF EXISTS ONLY public._role_permissions DROP CONSTRAINT IF EXISTS _r
 ALTER TABLE IF EXISTS ONLY public._role_assignments DROP CONSTRAINT IF EXISTS _role_assignments_foreign_user_id;
 ALTER TABLE IF EXISTS ONLY public._role_assignments DROP CONSTRAINT IF EXISTS _role_assignments_foreign_role_id;
 ALTER TABLE IF EXISTS ONLY public._role_assignments DROP CONSTRAINT IF EXISTS _role_assignments_foreign_channel_id;
+DROP INDEX IF EXISTS public.idx_videos_public;
+DROP INDEX IF EXISTS public.idx_videos_owner_id;
+DROP INDEX IF EXISTS public.idx_video_playlists_public;
+DROP INDEX IF EXISTS public.idx_video_playlists_owner_id;
+DROP INDEX IF EXISTS public.idx_video_playlists_items_video;
+DROP INDEX IF EXISTS public.idx_video_playlists_items_playlist_position;
 DROP INDEX IF EXISTS public.idx_user_passkeys_user;
 DROP INDEX IF EXISTS public.idx_reactions_entity;
+DROP INDEX IF EXISTS public.idx_music_tracks_public;
+DROP INDEX IF EXISTS public.idx_music_tracks_owner_id;
+DROP INDEX IF EXISTS public.idx_music_playlists_items_track;
+DROP INDEX IF EXISTS public.idx_music_playlists_items_playlist_position;
+DROP INDEX IF EXISTS public.idx_music_playlists_public;
+DROP INDEX IF EXISTS public.idx_music_playlists_owner_id;
 DROP INDEX IF EXISTS public.idx_messages_deleted_user_message;
 DROP INDEX IF EXISTS public.idx_messages_deleted_message_user;
 DROP INDEX IF EXISTS public.idx_media_processing_queue_status;
@@ -101,6 +127,14 @@ DROP INDEX IF EXISTS public.idx_calls_active_channel;
 DROP INDEX IF EXISTS public.idx_attachments_entity;
 DROP INDEX IF EXISTS public.idx_attachments_context_type_id;
 DROP INDEX IF EXISTS public.idx_attachments_cloud_context;
+DROP INDEX IF EXISTS public.fki_videos_foreign_thumbnail_document_id;
+DROP INDEX IF EXISTS public.fki_videos_foreign_owner_id;
+DROP INDEX IF EXISTS public.fki_videos_foreign_document_id;
+DROP INDEX IF EXISTS public.fki_videos_foreign_broadcast_id;
+DROP INDEX IF EXISTS public.fki_video_playlists_items_foreign_video_id;
+DROP INDEX IF EXISTS public.fki_video_playlists_items_foreign_playlist_id;
+DROP INDEX IF EXISTS public.fki_video_playlists_foreign_thumbnail_document_id;
+DROP INDEX IF EXISTS public.fki_video_playlists_foreign_owner_id;
 DROP INDEX IF EXISTS public.fki_users_foreign_role_id;
 DROP INDEX IF EXISTS public.fki_users_foreign_avatar_document_id;
 DROP INDEX IF EXISTS public.fki_user_updates_created_at;
@@ -110,6 +144,12 @@ DROP INDEX IF EXISTS public.fki_themes_foreign_created_user_id;
 DROP INDEX IF EXISTS public.fki_stickerpacks_foreign_created_user_id;
 DROP INDEX IF EXISTS public.fki_reactions_foreign_created_user_id;
 DROP INDEX IF EXISTS public.fki_photoalbums_foreign_created_user_id;
+DROP INDEX IF EXISTS public.fki_music_tracks_foreign_owner_id;
+DROP INDEX IF EXISTS public.fki_music_tracks_foreign_document_id;
+DROP INDEX IF EXISTS public.fki_music_playlists_items_foreign_track_id;
+DROP INDEX IF EXISTS public.fki_music_playlists_items_foreign_playlist_id;
+DROP INDEX IF EXISTS public.fki_music_playlists_foreign_thumbnail_document_id;
+DROP INDEX IF EXISTS public.fki_music_playlists_foreign_owner_id;
 DROP INDEX IF EXISTS public.fki_messages_foreign_sticker_document_id;
 DROP INDEX IF EXISTS public.fki_messages_foreign_reply_to_mesage_id;
 DROP INDEX IF EXISTS public.fki_messages_foreign_forwarded_to_message_id;
@@ -156,6 +196,11 @@ DROP INDEX IF EXISTS public.fki_broadcasts_created_user_id;
 DROP INDEX IF EXISTS public.fki_attaches_foreign_document_id;
 DROP INDEX IF EXISTS public.cloud_items_unique_folder_name;
 DROP INDEX IF EXISTS public._roles_one_default_per_scope;
+ALTER TABLE IF EXISTS ONLY public.videos DROP CONSTRAINT IF EXISTS videos_unique_document_id;
+ALTER TABLE IF EXISTS ONLY public.videos DROP CONSTRAINT IF EXISTS videos_primary_id;
+ALTER TABLE IF EXISTS ONLY public.video_playlists_items DROP CONSTRAINT IF EXISTS video_playlists_items_unique_playlist_video;
+ALTER TABLE IF EXISTS ONLY public.video_playlists_items DROP CONSTRAINT IF EXISTS video_playlists_items_primary_id;
+ALTER TABLE IF EXISTS ONLY public.video_playlists DROP CONSTRAINT IF EXISTS video_playlists_primary_id;
 ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_primary_id;
 ALTER TABLE IF EXISTS ONLY public.user_updates DROP CONSTRAINT IF EXISTS user_updates_primary_id;
 ALTER TABLE IF EXISTS ONLY public.user_totp DROP CONSTRAINT IF EXISTS user_totp_primary_id;
@@ -170,6 +215,11 @@ ALTER TABLE IF EXISTS ONLY public.reactions DROP CONSTRAINT IF EXISTS reactions_
 ALTER TABLE IF EXISTS ONLY public.push_notifications DROP CONSTRAINT IF EXISTS push_notifications_primary_id;
 ALTER TABLE IF EXISTS ONLY public.photoalbums DROP CONSTRAINT IF EXISTS photoalbums_unique_owner_id__owner_type__type;
 ALTER TABLE IF EXISTS ONLY public.photoalbums DROP CONSTRAINT IF EXISTS photoalbums_primary_id;
+ALTER TABLE IF EXISTS ONLY public.music_tracks DROP CONSTRAINT IF EXISTS music_tracks_unique_document_id;
+ALTER TABLE IF EXISTS ONLY public.music_tracks DROP CONSTRAINT IF EXISTS music_tracks_primary_id;
+ALTER TABLE IF EXISTS ONLY public.music_playlists_items DROP CONSTRAINT IF EXISTS music_playlists_items_unique_playlist_track;
+ALTER TABLE IF EXISTS ONLY public.music_playlists_items DROP CONSTRAINT IF EXISTS music_playlists_items_primary_id;
+ALTER TABLE IF EXISTS ONLY public.music_playlists DROP CONSTRAINT IF EXISTS music_playlists_primary_id;
 ALTER TABLE IF EXISTS ONLY public.messages DROP CONSTRAINT IF EXISTS messages_primary_id;
 ALTER TABLE IF EXISTS ONLY public.messages_deleted DROP CONSTRAINT IF EXISTS messages_deleted_primary_id;
 ALTER TABLE IF EXISTS ONLY public.membership DROP CONSTRAINT IF EXISTS membership_unique_user_entity;
@@ -213,6 +263,9 @@ ALTER TABLE IF EXISTS ONLY public._role_assignments DROP CONSTRAINT IF EXISTS _r
 ALTER TABLE IF EXISTS ONLY public._role_assignments DROP CONSTRAINT IF EXISTS _role_assignments_primary_id;
 ALTER TABLE IF EXISTS ONLY public._permissions DROP CONSTRAINT IF EXISTS _permissions_unique_code;
 ALTER TABLE IF EXISTS ONLY public._permissions DROP CONSTRAINT IF EXISTS _permissions_primary_id;
+DROP TABLE IF EXISTS public.videos;
+DROP TABLE IF EXISTS public.video_playlists_items;
+DROP TABLE IF EXISTS public.video_playlists;
 DROP TABLE IF EXISTS public.users;
 DROP TABLE IF EXISTS public.user_updates;
 DROP TABLE IF EXISTS public.user_totp;
@@ -225,6 +278,9 @@ DROP TABLE IF EXISTS public.read_states;
 DROP TABLE IF EXISTS public.reactions;
 DROP TABLE IF EXISTS public.push_notifications;
 DROP TABLE IF EXISTS public.photoalbums;
+DROP TABLE IF EXISTS public.music_tracks;
+DROP TABLE IF EXISTS public.music_playlists_items;
+DROP TABLE IF EXISTS public.music_playlists;
 DROP TABLE IF EXISTS public.messages_deleted;
 DROP TABLE IF EXISTS public.messages;
 DROP TABLE IF EXISTS public.membership;
@@ -621,7 +677,7 @@ CREATE TABLE public.invites (
     count_uses integer DEFAULT 0 NOT NULL,
     entity_id uuid NOT NULL,
     entity_type character varying NOT NULL,
-    CONSTRAINT invites_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying])::text[])))
+    CONSTRAINT invites_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'video'::character varying, 'playlist'::character varying, 'music_track'::character varying, 'music_playlist'::character varying])::text[])))
 );
 
 
@@ -726,7 +782,7 @@ CREATE TABLE public.membership (
     banned_at timestamp with time zone,
     subscribed_at timestamp with time zone NOT NULL,
     invite_id uuid,
-    CONSTRAINT membership_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'stickerpak'::character varying])::text[])))
+    CONSTRAINT membership_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'stickerpak'::character varying, 'video'::character varying, 'playlist'::character varying, 'music_track'::character varying, 'music_playlist'::character varying])::text[])))
 );
 
 
@@ -772,6 +828,57 @@ CREATE TABLE public.messages_deleted (
 
 
 ALTER TABLE public.messages_deleted OWNER TO kodme;
+
+--
+-- Name: music_playlists; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.music_playlists (
+    id uuid NOT NULL,
+    owner_id uuid NOT NULL,
+    name character varying(128) NOT NULL,
+    about character varying(255),
+    thumbnail_document_id uuid,
+    is_public boolean DEFAULT false CONSTRAINT music_playlists_public_not_null NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    is_deleted boolean DEFAULT false CONSTRAINT music_playlists_deleted_not_null NOT NULL
+);
+
+
+ALTER TABLE public.music_playlists OWNER TO kodme;
+
+--
+-- Name: music_playlists_items; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.music_playlists_items (
+    id uuid NOT NULL,
+    playlist_id uuid NOT NULL,
+    track_id uuid NOT NULL,
+    position integer DEFAULT 0 NOT NULL,
+    added_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.music_playlists_items OWNER TO kodme;
+
+--
+-- Name: music_tracks; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.music_tracks (
+    id uuid NOT NULL,
+    owner_id uuid NOT NULL,
+    document_id uuid NOT NULL,
+    title character varying(128) NOT NULL,
+    artist character varying(255),
+    is_public boolean DEFAULT false CONSTRAINT music_tracks_public_not_null NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    is_deleted boolean DEFAULT false CONSTRAINT music_tracks_deleted_not_null NOT NULL
+);
+
+
+ALTER TABLE public.music_tracks OWNER TO kodme;
 
 --
 -- Name: photoalbums; Type: TABLE; Schema: public; Owner: kodme
@@ -1006,6 +1113,61 @@ CREATE TABLE public.users (
 
 
 ALTER TABLE public.users OWNER TO kodme;
+
+--
+-- Name: video_playlists; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.video_playlists (
+    id uuid NOT NULL,
+    owner_id uuid NOT NULL,
+    name character varying(128) NOT NULL,
+    about character varying(255),
+    thumbnail_document_id uuid,
+    is_public boolean DEFAULT false CONSTRAINT video_playlists_public_not_null NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    is_deleted boolean DEFAULT false CONSTRAINT video_playlists_deleted_not_null NOT NULL
+);
+
+
+ALTER TABLE public.video_playlists OWNER TO kodme;
+
+--
+-- Name: video_playlists_items; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.video_playlists_items (
+    id uuid NOT NULL,
+    playlist_id uuid NOT NULL,
+    video_id uuid NOT NULL,
+    position integer DEFAULT 0 NOT NULL,
+    added_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.video_playlists_items OWNER TO kodme;
+
+--
+-- Name: videos; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.videos (
+    id uuid NOT NULL,
+    owner_id uuid NOT NULL,
+    document_id uuid NOT NULL,
+    thumbnail_document_id uuid,
+    broadcast_id uuid,
+    title character varying(128) NOT NULL,
+    about character varying(255),
+    is_public boolean DEFAULT false CONSTRAINT videos_public_not_null NOT NULL,
+    source character varying DEFAULT 'upload'::character varying NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    is_deleted boolean DEFAULT false CONSTRAINT videos_deleted_not_null NOT NULL,
+    CONSTRAINT videos_source_check CHECK (((source)::text = ANY ((ARRAY['upload'::character varying, 'recording'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.videos OWNER TO kodme;
 
 --
 -- Name: _permissions _permissions_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
@@ -1344,6 +1506,46 @@ ALTER TABLE ONLY public.messages
 
 
 --
+-- Name: music_playlists music_playlists_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_playlists
+    ADD CONSTRAINT music_playlists_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: music_playlists_items music_playlists_items_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_playlists_items
+    ADD CONSTRAINT music_playlists_items_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: music_playlists_items music_playlists_items_unique_playlist_track; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_playlists_items
+    ADD CONSTRAINT music_playlists_items_unique_playlist_track UNIQUE (playlist_id, track_id);
+
+
+--
+-- Name: music_tracks music_tracks_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_tracks
+    ADD CONSTRAINT music_tracks_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: music_tracks music_tracks_unique_document_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_tracks
+    ADD CONSTRAINT music_tracks_unique_document_id UNIQUE (document_id);
+
+
+--
 -- Name: photoalbums photoalbums_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
 --
 
@@ -1453,6 +1655,46 @@ ALTER TABLE ONLY public.user_updates
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: video_playlists video_playlists_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.video_playlists
+    ADD CONSTRAINT video_playlists_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: video_playlists_items video_playlists_items_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.video_playlists_items
+    ADD CONSTRAINT video_playlists_items_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: video_playlists_items video_playlists_items_unique_playlist_video; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.video_playlists_items
+    ADD CONSTRAINT video_playlists_items_unique_playlist_video UNIQUE (playlist_id, video_id);
+
+
+--
+-- Name: videos videos_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.videos
+    ADD CONSTRAINT videos_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: videos videos_unique_document_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.videos
+    ADD CONSTRAINT videos_unique_document_id UNIQUE (document_id);
 
 
 --
@@ -1792,6 +2034,48 @@ CREATE INDEX fki_messages_foreign_sticker_document_id ON public.messages USING b
 
 
 --
+-- Name: fki_music_playlists_foreign_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_music_playlists_foreign_owner_id ON public.music_playlists USING btree (owner_id);
+
+
+--
+-- Name: fki_music_playlists_foreign_thumbnail_document_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_music_playlists_foreign_thumbnail_document_id ON public.music_playlists USING btree (thumbnail_document_id);
+
+
+--
+-- Name: fki_music_playlists_items_foreign_playlist_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_music_playlists_items_foreign_playlist_id ON public.music_playlists_items USING btree (playlist_id);
+
+
+--
+-- Name: fki_music_playlists_items_foreign_track_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_music_playlists_items_foreign_track_id ON public.music_playlists_items USING btree (track_id);
+
+
+--
+-- Name: fki_music_tracks_foreign_document_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_music_tracks_foreign_document_id ON public.music_tracks USING btree (document_id);
+
+
+--
+-- Name: fki_music_tracks_foreign_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_music_tracks_foreign_owner_id ON public.music_tracks USING btree (owner_id);
+
+
+--
 -- Name: fki_photoalbums_foreign_created_user_id; Type: INDEX; Schema: public; Owner: kodme
 --
 
@@ -1851,6 +2135,62 @@ CREATE INDEX fki_users_foreign_avatar_document_id ON public.users USING btree (a
 --
 
 CREATE INDEX fki_users_foreign_role_id ON public.users USING btree (role_id);
+
+
+--
+-- Name: fki_video_playlists_foreign_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_video_playlists_foreign_owner_id ON public.video_playlists USING btree (owner_id);
+
+
+--
+-- Name: fki_video_playlists_foreign_thumbnail_document_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_video_playlists_foreign_thumbnail_document_id ON public.video_playlists USING btree (thumbnail_document_id);
+
+
+--
+-- Name: fki_video_playlists_items_foreign_playlist_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_video_playlists_items_foreign_playlist_id ON public.video_playlists_items USING btree (playlist_id);
+
+
+--
+-- Name: fki_video_playlists_items_foreign_video_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_video_playlists_items_foreign_video_id ON public.video_playlists_items USING btree (video_id);
+
+
+--
+-- Name: fki_videos_foreign_broadcast_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_videos_foreign_broadcast_id ON public.videos USING btree (broadcast_id);
+
+
+--
+-- Name: fki_videos_foreign_document_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_videos_foreign_document_id ON public.videos USING btree (document_id);
+
+
+--
+-- Name: fki_videos_foreign_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_videos_foreign_owner_id ON public.videos USING btree (owner_id);
+
+
+--
+-- Name: fki_videos_foreign_thumbnail_document_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_videos_foreign_thumbnail_document_id ON public.videos USING btree (thumbnail_document_id);
 
 
 --
@@ -1965,6 +2305,48 @@ CREATE INDEX idx_messages_deleted_user_message ON public.messages_deleted USING 
 
 
 --
+-- Name: idx_music_playlists_items_playlist_position; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_music_playlists_items_playlist_position ON public.music_playlists_items USING btree (playlist_id, position);
+
+
+--
+-- Name: idx_music_playlists_items_track; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_music_playlists_items_track ON public.music_playlists_items USING btree (track_id);
+
+
+--
+-- Name: idx_music_playlists_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_music_playlists_owner_id ON public.music_playlists USING btree (owner_id, id);
+
+
+--
+-- Name: idx_music_playlists_public; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_music_playlists_public ON public.music_playlists USING btree (id) WHERE ((is_deleted = false) AND (is_public = true));
+
+
+--
+-- Name: idx_music_tracks_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_music_tracks_owner_id ON public.music_tracks USING btree (owner_id, id);
+
+
+--
+-- Name: idx_music_tracks_public; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_music_tracks_public ON public.music_tracks USING btree (id) WHERE ((is_deleted = false) AND (is_public = true));
+
+
+--
 -- Name: idx_reactions_entity; Type: INDEX; Schema: public; Owner: kodme
 --
 
@@ -1976,6 +2358,48 @@ CREATE INDEX idx_reactions_entity ON public.reactions USING btree (entity_id, en
 --
 
 CREATE INDEX idx_user_passkeys_user ON public.user_passkeys USING btree (user_id, created_at);
+
+
+--
+-- Name: idx_video_playlists_items_playlist_position; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_video_playlists_items_playlist_position ON public.video_playlists_items USING btree (playlist_id, position);
+
+
+--
+-- Name: idx_video_playlists_items_video; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_video_playlists_items_video ON public.video_playlists_items USING btree (video_id);
+
+
+--
+-- Name: idx_video_playlists_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_video_playlists_owner_id ON public.video_playlists USING btree (owner_id, id);
+
+
+--
+-- Name: idx_video_playlists_public; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_video_playlists_public ON public.video_playlists USING btree (id) WHERE ((is_deleted = false) AND (is_public = true));
+
+
+--
+-- Name: idx_videos_owner_id; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_videos_owner_id ON public.videos USING btree (owner_id, id);
+
+
+--
+-- Name: idx_videos_public; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_videos_public ON public.videos USING btree (id) WHERE ((is_deleted = false) AND (is_public = true));
 
 
 --
@@ -2387,6 +2811,54 @@ ALTER TABLE ONLY public.messages
 
 
 --
+-- Name: music_playlists music_playlists_foreign_owner_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_playlists
+    ADD CONSTRAINT music_playlists_foreign_owner_id FOREIGN KEY (owner_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: music_playlists music_playlists_foreign_thumbnail_document_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_playlists
+    ADD CONSTRAINT music_playlists_foreign_thumbnail_document_id FOREIGN KEY (thumbnail_document_id) REFERENCES public.documents(id) ON UPDATE CASCADE ON DELETE SET NULL NOT VALID;
+
+
+--
+-- Name: music_playlists_items music_playlists_items_foreign_playlist_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_playlists_items
+    ADD CONSTRAINT music_playlists_items_foreign_playlist_id FOREIGN KEY (playlist_id) REFERENCES public.music_playlists(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: music_playlists_items music_playlists_items_foreign_track_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_playlists_items
+    ADD CONSTRAINT music_playlists_items_foreign_track_id FOREIGN KEY (track_id) REFERENCES public.music_tracks(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: music_tracks music_tracks_foreign_document_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_tracks
+    ADD CONSTRAINT music_tracks_foreign_document_id FOREIGN KEY (document_id) REFERENCES public.documents(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: music_tracks music_tracks_foreign_owner_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.music_tracks
+    ADD CONSTRAINT music_tracks_foreign_owner_id FOREIGN KEY (owner_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
 -- Name: photoalbums photoalbums_foreign_author_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
 --
 
@@ -2499,6 +2971,70 @@ ALTER TABLE ONLY public.users
 
 
 --
+-- Name: video_playlists video_playlists_foreign_owner_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.video_playlists
+    ADD CONSTRAINT video_playlists_foreign_owner_id FOREIGN KEY (owner_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: video_playlists video_playlists_foreign_thumbnail_document_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.video_playlists
+    ADD CONSTRAINT video_playlists_foreign_thumbnail_document_id FOREIGN KEY (thumbnail_document_id) REFERENCES public.documents(id) ON UPDATE CASCADE ON DELETE SET NULL NOT VALID;
+
+
+--
+-- Name: video_playlists_items video_playlists_items_foreign_playlist_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.video_playlists_items
+    ADD CONSTRAINT video_playlists_items_foreign_playlist_id FOREIGN KEY (playlist_id) REFERENCES public.video_playlists(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: video_playlists_items video_playlists_items_foreign_video_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.video_playlists_items
+    ADD CONSTRAINT video_playlists_items_foreign_video_id FOREIGN KEY (video_id) REFERENCES public.videos(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: videos videos_foreign_broadcast_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.videos
+    ADD CONSTRAINT videos_foreign_broadcast_id FOREIGN KEY (broadcast_id) REFERENCES public.broadcasts(id) ON UPDATE CASCADE ON DELETE SET NULL NOT VALID;
+
+
+--
+-- Name: videos videos_foreign_document_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.videos
+    ADD CONSTRAINT videos_foreign_document_id FOREIGN KEY (document_id) REFERENCES public.documents(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: videos videos_foreign_owner_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.videos
+    ADD CONSTRAINT videos_foreign_owner_id FOREIGN KEY (owner_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: videos videos_foreign_thumbnail_document_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.videos
+    ADD CONSTRAINT videos_foreign_thumbnail_document_id FOREIGN KEY (thumbnail_document_id) REFERENCES public.documents(id) ON UPDATE CASCADE ON DELETE SET NULL NOT VALID;
+
+
+--
 -- Name: SCHEMA public; Type: ACL; Schema: -; Owner: pg_database_owner
 --
 
@@ -2578,7 +3114,17 @@ VALUES
 
     -- Управление сущностями (enforcement: AccessService.hasPermission)
     ('00000000-0000-7000-0000-000000000155', 'meets.manage',        'meets',      'Управление конференциями', 'Настройки, обложка, приглашения, удаление встречи'),
-    ('00000000-0000-7000-0000-000000000156', 'broadcasts.manage',   'broadcasts', 'Управление трансляциями',  'Настройки, обложка, приглашения, удаление трансляции')
+    ('00000000-0000-7000-0000-000000000156', 'broadcasts.manage',   'broadcasts', 'Управление трансляциями',  'Настройки, обложка, приглашения, удаление трансляции'),
+
+    -- Видео: библиотека видео и плейлистов (плейлисты тем же модулем)
+    ('00000000-0000-7000-0000-000000000161', 'videos.create',       'videos',     'Загрузка видео',           'Загрузка видео и создание плейлистов'),
+    ('00000000-0000-7000-0000-000000000162', 'videos.list_all',     'videos',     'Полный список видео',      'Список всех доступных видео, а не только созданных собой'),
+    ('00000000-0000-7000-0000-000000000163', 'videos.manage',       'videos',     'Управление видео',         'Настройки, обложка, приглашения, удаление видео и плейлистов'),
+
+    -- Музыка: библиотека треков и музыкальных плейлистов (плейлисты тем же модулем)
+    ('00000000-0000-7000-0000-000000000171', 'music.create',        'music',      'Загрузка треков',          'Загрузка треков и создание музыкальных плейлистов'),
+    ('00000000-0000-7000-0000-000000000172', 'music.list_all',      'music',      'Полный список музыки',     'Список всех доступных треков и плейлистов, а не только созданных собой'),
+    ('00000000-0000-7000-0000-000000000173', 'music.manage',        'music',      'Управление музыкой',       'Настройки, обложки, приглашения, удаление треков и плейлистов')
 ON CONFLICT (code) DO NOTHING;
 
 -- =============================================================================
@@ -2609,18 +3155,20 @@ JOIN public._permissions p ON p.code IN (
     'channels.create', 'channels.manage',
     'meets.create', 'broadcasts.create',
     'meets.manage', 'broadcasts.manage',
+    'videos.create', 'videos.manage',
+    'music.create', 'music.manage',
     'streams.publish'
 )
 WHERE r.scope = 'platform'
   AND r.name IN ('bot', 'user', 'admin')
 ON CONFLICT DO NOTHING;
 
--- Полные списки конференций/трансляций — только людям: боту list_all не
--- выдаётся, его списки остаются «только созданные им»
+-- Полные списки конференций/трансляций/видео/музыки — только людям: боту
+-- list_all не выдаётся, его списки остаются «только созданные им»
 INSERT INTO public._role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM public._roles r
-JOIN public._permissions p ON p.code IN ('meets.list_all', 'broadcasts.list_all')
+JOIN public._permissions p ON p.code IN ('meets.list_all', 'broadcasts.list_all', 'videos.list_all', 'music.list_all')
 WHERE r.scope = 'platform'
   AND r.name IN ('user', 'admin')
 ON CONFLICT DO NOTHING;

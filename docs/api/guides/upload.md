@@ -146,8 +146,11 @@ Content-Type: (MIME файла)
 - Аватар: `[user]: save avatar` / `[channel]: save avatar` /
   `[group]: save avatar` / `[group-topic]: save avatar` /
   `[bot]: save avatar` с `{ "document_id": "…" }`.
-- Обложка: `[broadcast]: save thumb` / `[meet]: save thumb` с
+- Обложка: `[broadcast]: save thumb` / `[meet]: save thumb` /
+  `[video]: save thumb` / `[video-playlist]: save thumb` с
   `{ "document_id": "…" }`.
+- Видео: `[video]: save` с `{ "document_id": "…", "title": "…" }`
+  (см. [video.md](./video.md)).
 - Облако: `[cloud]: save file` с `{ "document_id": "…" }`.
 
 Сервер проверяет, что оригинал реально загружен и его размер совпал с

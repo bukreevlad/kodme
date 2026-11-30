@@ -159,6 +159,8 @@ server:
       enabled: true
       default_role: ""
     broadcasts: true # Трансляции / Стримы
+    videos: true # Видео: библиотека видео и плейлистов
+    music: true # Музыка: библиотека треков и музыкальных плейлистов
     meets: true # Конференции / Встречи
     bots: true # Платформа ботов
     calls: true # P2P звонки

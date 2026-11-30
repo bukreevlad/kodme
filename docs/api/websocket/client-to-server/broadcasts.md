@@ -21,10 +21,14 @@
 ## `[broadcast]: get casts` — список трансляций
 
 ```json
-{ "direction": "next", "cursor_id": null, "offset": 35 }
+{ "direction": "next", "cursor_id": null, "offset": 35, "owner_id": null }
 ```
 
-`offset` — диапазон 1–100.
+`offset` — диапазон 1–100. Необязательное поле `owner_id` (`UUIDv7`) —
+фильтр автора для его страницы: ответ содержит **только доступные
+запрашивающему трансляции этого автора** (публичные, свои и открытые ему
+по приглашению); право `broadcasts.list_all` для запроса с `owner_id`
+не требуется.
 
 Ответ — массив [Broadcast](../../objects/broadcast.md) (meta) **и** поле
 `has_more: boolean` — есть ли продолжение в сторону `direction`
