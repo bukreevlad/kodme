@@ -20,10 +20,16 @@
 ## `[channel-member]: update last viewed message` — отметка прочтения
 
 ```json
-{ "channel_id": "UUIDv7", "message_id": "UUIDv7" }
+{
+  "channel_id": "UUIDv7",
+  "message_id": "UUIDv7",
+  "total_unread_messages": 3
+}
 ```
 
 Доставляется самому пользователю во все его соединения (`user::<user_id>`).
+`message_id` — фактическая позиция прочитанного, `total_unread_messages` —
+непрочитанные в канале после отметки.
 
 ## `[channel-member]: update participant viewed message` — собеседник прочитал
 

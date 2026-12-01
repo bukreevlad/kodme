@@ -1,6 +1,7 @@
 # channels-members — подписки и участники каналов
 
-События раздела `[channel-member]`. Все ответы — пустые (`data: null`).
+События раздела `[channel-member]`. Ответы пустые (`data: null`), кроме
+`[channel-member]: update last viewed message`.
 
 ## `[channel-member]: update last viewed message` — отметка прочтения
 
@@ -9,7 +10,27 @@
 ```
 
 Сервер обновляет позицию прочитанного (`last_read_id`) в канале этого сообщения.
-Другим устройствам пользователя приходит push `[channel-member]: update last viewed message`, собеседнику в диалоге — `[channel-member]: update participant viewed message`.
+Позиция двигается только вперёд: более ранняя отметка (например, с другого
+устройства) её не откатывает.
+
+Ответ:
+
+```json
+{
+  "channel_id": "UUIDv7",
+  "message_id": "UUIDv7",
+  "total_unread_messages": 3
+}
+```
+
+| Поле | Тип | Описание |
+| --- | --- | --- |
+| `channel_id` | `UUIDv7` | Канал сообщения. |
+| `message_id` | `UUIDv7` | Фактическая позиция прочитанного после отметки. |
+| `total_unread_messages` | `int` | Непрочитанные в канале после отметки. |
+
+Другим устройствам пользователя приходит push `[channel-member]: update last viewed message`
+с теми же данными, собеседнику в диалоге — `[channel-member]: update participant viewed message`.
 
 ## `[channel-member]: typing status` — статус набора текста
 

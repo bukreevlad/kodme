@@ -30,8 +30,8 @@
 ## `[user]: feed` — личная лента событий
 
 Живой толчок событий личной ленты: появление и исчезновение каналов у
-пользователя, смена его профиля и папок. Доставляется в комнату
-`user::<user_id>`; догоняющая синхронизация — запросом `[user]: get
+пользователя, смена его профиля и папок, отметки прочтения. Доставляется в
+комнату `user::<user_id>`; догоняющая синхронизация — запросом `[user]: get
 updates` (см. [users.md](../client-to-server/users.md)), события одного
 формата.
 
@@ -67,6 +67,8 @@ updates` (см. [users.md](../client-to-server/users.md)), события одн
 | `folder_removed` | `{ folder_id }` | Папка удалена: уберите её из списка и вкладок. |
 | `channel_moved_to_folder` | `{ channel_id, folder_id }` | Канал добавили в папку: обновите принадлежность канала к папке. |
 | `channel_removed_from_folder` | `{ channel_id, folder_id }` | Канал убрали из папки: обновите принадлежность канала к папке. |
+| `read_state_updated` | `{ channel_id, message_id, total_unread_messages }` | Ваша позиция чтения канала изменилась (с любого устройства): обновите `last_read_id` и счётчик `total_unread_messages` (он авторитетный — перетрите локальные значения). Позиция двигается только вперёд. Дублируется push `[channel-member]: update last viewed message`. |
+| `participant_viewed` | `{ user_id, channel_id, message_id }` | Собеседник прочитал сообщения диалога (`kind: "dialog"`) до `message_id`: обновите `display_last_read_id` и отметки прочтения своих сообщений. Позиция двигается только вперёд. Дублируется push `[channel-member]: update participant viewed message`. |
 
 Типы событий `channel_created` / `channel_removed` совпадают с событиями
 [ленты канала](channels.md), но относятся к списку каналов пользователя, а не
