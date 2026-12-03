@@ -97,3 +97,13 @@
 сообщества (`kind = channel`: без групп, подписок, диалогов и чужих
 публичных). Список групп бота — отдельное событие
 `[group]: get groups` (см. [groups.md](./groups.md)).
+
+## Модераторы канала
+
+| Событие | Payload | Что делает |
+| --- | --- | --- |
+| `[channel]: get moderators` | `{ "channel_id", "direction", "cursor_id", "offset" }` | Список модераторов: членство + поля прав `is_moderator`/`can_*` (см. [Role](../../objects/role.md)). |
+| `[channel]: add moderator` | `{ "channel_id", "user_id", can_* }` | Назначить модератора: узкие роли `channel_moderator_*` по галочкам `can_*`; `user_id` — **id назначаемого**. |
+| `[channel]: remove moderator` | `{ "channel_id", "user_id" }` | Снять модератора (`user_id` — id модератора), участник остаётся в канале. |
+| `[channel]: get moderator settings` | `{ "channel_id", "user_id" }` | Права модератора (`user_id` — id модератора): членство + поля `is_moderator`/`can_*`. |
+| `[channel]: save moderator settings` | `{ "channel_id", "user_id", can_* }` | Изменить права: по узкой роли `channel_moderator_*` на включённую галочку (см. [Role](../../objects/role.md)). |

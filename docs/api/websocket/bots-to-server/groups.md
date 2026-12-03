@@ -78,10 +78,10 @@
 | Событие | Payload | Описание |
 | --- | --- | --- |
 | `[group]: get moderators` | `{ "channel_id", "direction", "cursor_id", "offset" }` | Список модераторов: членство + поля прав `is_moderator`/`can_*` (см. [Role](../../objects/role.md)). |
-| `[group]: add moderator` | `{ "channel_id", "user_id", can_* }` | Назначить модератора: узкие роли `channel_moderator_*` по галочкам `can_*` (см. [Role](../../objects/role.md)); `user_id` — **id назначаемого**; поля `can_deleted_message`, `can_clean_messages`, `can_restrict_members`, `can_invite_users`, `can_pin_messages`, `can_posting_messages` (все `boolean`) входят в контракт, состав прав меняется `save moderator settings`. |
+| `[group]: add moderator` | `{ "channel_id", "user_id", can_* }` | Назначить модератора: узкие роли `channel_moderator_*` по галочкам `can_*` (см. [Role](../../objects/role.md)); `user_id` — **id назначаемого**; поля `can_deleted_message`, `can_clean_messages`, `can_restrict_members`, `can_invite_users`, `can_pin_messages`, `can_posting_messages`, `can_edit_info`, `can_manage_topics` (все `boolean`) входят в контракт, состав прав меняется `save moderator settings`. |
 | `[group]: remove moderator` | `{ "channel_id", "user_id" }` | Удалить модератора (`user_id` — id модератора): роль модератора снимается, участник остаётся в группе. |
 | `[group]: get moderator settings` | `{ "channel_id", "user_id" }` | Права модератора (`user_id` — id модератора): членство + поля `is_moderator`/`can_*` (см. [Role](../../objects/role.md)). |
-| `[group]: save moderator settings` | `{ "channel_id", "user_id", can_* }` | Изменить права: по узкой роли `channel_moderator_*` на включённую галочку, все шесть — полная роль `channel_moderator`, ни одной — модераторские роли снимаются (см. [Role](../../objects/role.md)). |
+| `[group]: save moderator settings` | `{ "channel_id", "user_id", can_* }` | Изменить права: по узкой роли `channel_moderator_*` на включённую галочку, все галочки — полная роль `channel_moderator`, ни одной — модераторские роли снимаются (см. [Role](../../objects/role.md)). |
 
 Назначение, удаление и изменение прав — только создателю группы. Ответы — как у
 клиентских событий.

@@ -23,7 +23,7 @@
 { "channel_id": "UUIDv7" }
 ```
 
-*Только владелец.* Ответ:
+*Создатель либо модератор с правом `can_edit_info`.* Ответ:
 
 ```json
 {
@@ -37,9 +37,14 @@
   "visibility": "public",
   "posting_mode": "admins",
   "link": null,
-  "avatar": null
+  "avatar": null,
+  "can_edit_info": false,
+  "can_manage_topics": true
 }
 ```
+
+Поля `can_edit_info` и `can_manage_topics` — права текущего пользователя:
+менять название/описание/аватар и управлять темами группы.
 
 ## `[group]: save settings` — изменение настроек
 
@@ -47,7 +52,17 @@
 { "channel_id": "UUIDv7", "name": "Новое имя", "link": null, "about": null, "visibility": "public", "posting_mode": "admins" }
 ```
 
-*Только владелец.* Поле `link` игнорируется (ссылка меняется событием `[group]: save link`). При смене имени в чат добавляется системное сообщение `USER_RENAMED_GROUP`. Ответ — пустой.
+Сохранение частичное: присланные поля меняются, не присланные остаются
+прежними (имя тоже можно не присылать — изменится только присланное).
+Название и описание может менять создатель либо модератор с правом
+редактирования профиля (`can_edit_info`; аватар — теми же правами,
+событиями аватара ниже); `visibility`, `posting_mode`, ссылка, инвайты и
+удаление группы — только создатель. Попытка не-создателя прислать поле,
+доступное только создателю, — ошибка `EDIT_INFO_ONLY` (даже если значение
+совпадает с текущим: клиент в режиме модератора должен присылать только
+разрешённые поля). Поле `link` игнорируется (ссылка меняется событием
+`[group]: save link`). При смене имени в чат добавляется системное
+сообщение `USER_RENAMED_GROUP`. Ответ — пустой.
 
 ## `[group]: save link` — ссылка-приглашение
 
@@ -97,7 +112,8 @@
 (`is_subscribed`, `is_banned`, `banned_at`, `subscribed_at`), поля прав
 модератора (`is_moderator`, `can_deleted_message`, `can_clean_messages`,
 `can_restrict_members`, `can_invite_users`, `can_pin_messages`,
-`can_posting_messages` — см. [Role](../../objects/role.md)) + поля
+`can_posting_messages`, `can_edit_info`, `can_manage_topics` —
+см. [Role](../../objects/role.md)) + поля
 [User](../../objects/user.md) (base) **и** поле `has_more: boolean` — есть ли продолжение в сторону `direction` (для первой загрузки — есть ли продолжение после страницы).
 
 ## `[group]: add moderator` — назначить модератора
@@ -111,7 +127,9 @@
   "can_restrict_members": false,
   "can_invite_users": false,
   "can_pin_messages": false,
-  "can_posting_messages": false
+  "can_posting_messages": false,
+  "can_edit_info": false,
+  "can_manage_topics": false
 }
 ```
 
@@ -145,7 +163,8 @@
 Ответ — поля членства модератора (`is_subscribed`, `is_banned`, `banned_at`,
 `subscribed_at`), поля прав модератора (`is_moderator`, `can_deleted_message`,
 `can_clean_messages`, `can_restrict_members`, `can_invite_users`,
-`can_pin_messages`, `can_posting_messages`, см.
+`can_pin_messages`, `can_posting_messages`, `can_edit_info`,
+`can_manage_topics`, см.
 [Role](../../objects/role.md)) + поля [User](../../objects/user.md) (base).
 
 ## `[group]: save moderator settings` — изменить права модератора
@@ -159,7 +178,9 @@
   "can_restrict_members": true,
   "can_invite_users": true,
   "can_pin_messages": true,
-  "can_posting_messages": true
+  "can_posting_messages": true,
+  "can_edit_info": true,
+  "can_manage_topics": true
 }
 ```
 
@@ -182,7 +203,8 @@
 { "channel_id": "UUIDv7" }
 ```
 
-*Только владелец.* Снимает ссылку на аватар: файл и документ не удаляются,
+Создатель либо модератор с правом `can_edit_info` (право редактирования
+профиля). Снимает ссылку на аватар: файл и документ не удаляются,
 аватар перестаёт отображаться. Повторный вызов идемпотентен (отсутствие
-аватара — не ошибка). Ответ — пустой. Ошибка: `ACCESS_DENIED` (запрашивает
-не владелец группы).
+аватара — не ошибка). Ответ — пустой. Ошибка: `ACCESS_DENIED` (нет прав
+менять аватар).

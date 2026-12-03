@@ -115,6 +115,41 @@
 (`kind: "dialog"`) — любой участник. Ответ — пустой. Ошибки: `ACCESS_DENIED`,
 `REMOVE_FOR_ALL_DENIED`.
 
+## `[message]: pin` — закрепить сообщение
+
+```json
+{ "message_id": "UUIDv7" }
+```
+
+Ответ — `{ "pinned": true, "pinned_at": "…" }`. Права и ограничения — как
+у клиентского `[message]: pin` (см.
+[messages.md](../client-to-server/messages.md)): повторный закреп
+идемпотентен (прежний `pinned_at` без новых событий), количество закрепов
+в чате ограничено (`PIN_LIMIT_EXCEEDED`). Ошибки: `MESSAGE_ID_REQUIRED`,
+`MESSAGE_ID_INVALID`, `MESSAGE_NOT_FOUND`, `USER_ID_REQUIRED`,
+`INVALID_USER_ID`, `PIN_LIMIT_EXCEEDED`, `ACCESS_DENIED`.
+
+## `[message]: unpin` — открепить сообщение
+
+```json
+{ "message_id": "UUIDv7" }
+```
+
+Ответ — `{ "pinned": false }`; повторный вызов ничего не меняет и не
+является ошибкой. Ошибки: как у `[message]: pin` (без
+`PIN_LIMIT_EXCEEDED`).
+
+## `[message]: get pinned` — закреплённые сообщения чата
+
+```json
+{ "channel_id": "UUIDv7" }
+```
+
+Ответ — `{ "messages": [ Message, ... ] }` (свежие закрепы первыми,
+количество ограничено лимитом закрепов). Доступно читателям канала.
+Ошибки: `CHANNEL_ID_REQUIRED`, `CHANNEL_ID_INVALID`, `USER_ID_REQUIRED`,
+`INVALID_USER_ID`.
+
 ## `[message]: send reaction` — реакция
 
 ```json

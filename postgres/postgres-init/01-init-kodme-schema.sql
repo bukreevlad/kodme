@@ -830,6 +830,37 @@ CREATE TABLE public.messages_deleted (
 ALTER TABLE public.messages_deleted OWNER TO kodme;
 
 --
+-- Name: moderation_log; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.moderation_log (
+    id uuid NOT NULL,
+    channel_id uuid NOT NULL,
+    actor_id uuid NOT NULL,
+    target_user_id uuid,
+    action character varying(32) NOT NULL,
+    payload jsonb DEFAULT '{}'::jsonb NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.moderation_log OWNER TO kodme;
+
+--
+-- Name: moderation_requests; Type: TABLE; Schema: public; Owner: kodme
+--
+
+CREATE TABLE public.moderation_requests (
+    channel_id uuid NOT NULL,
+    request_id uuid NOT NULL,
+    response jsonb NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.moderation_requests OWNER TO kodme;
+
+--
 -- Name: music_playlists; Type: TABLE; Schema: public; Owner: kodme
 --
 
@@ -1506,6 +1537,22 @@ ALTER TABLE ONLY public.messages
 
 
 --
+-- Name: moderation_log moderation_log_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.moderation_log
+    ADD CONSTRAINT moderation_log_primary_id PRIMARY KEY (id);
+
+
+--
+-- Name: moderation_requests moderation_requests_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.moderation_requests
+    ADD CONSTRAINT moderation_requests_primary_id PRIMARY KEY (channel_id, request_id);
+
+
+--
 -- Name: music_playlists music_playlists_primary_id; Type: CONSTRAINT; Schema: public; Owner: kodme
 --
 
@@ -2020,6 +2067,13 @@ CREATE INDEX fki_messages_foreign_forwarded_to_message_id ON public.messages USI
 
 
 --
+-- Name: fki_messages_foreign_pinned_by; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX fki_messages_foreign_pinned_by ON public.messages USING btree (pinned_by);
+
+
+--
 -- Name: fki_messages_foreign_reply_to_mesage_id; Type: INDEX; Schema: public; Owner: kodme
 --
 
@@ -2302,6 +2356,27 @@ CREATE INDEX idx_messages_deleted_message_user ON public.messages_deleted USING 
 --
 
 CREATE INDEX idx_messages_deleted_user_message ON public.messages_deleted USING btree (user_id, message_id);
+
+
+--
+-- Name: idx_messages_pinned; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_messages_pinned ON public.messages USING btree (channel_id, pinned_at DESC) WHERE is_pinned;
+
+
+--
+-- Name: idx_moderation_log_channel_created; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_moderation_log_channel_created ON public.moderation_log USING btree (channel_id, created_at DESC);
+
+
+--
+-- Name: idx_moderation_log_target_created; Type: INDEX; Schema: public; Owner: kodme
+--
+
+CREATE INDEX idx_moderation_log_target_created ON public.moderation_log USING btree (target_user_id, created_at DESC);
 
 
 --
@@ -2795,6 +2870,14 @@ ALTER TABLE ONLY public.messages
 
 
 --
+-- Name: messages messages_foreign_pinned_by; Type: FK CONSTRAINT; Schema: public; Owner: kodme
+--
+
+ALTER TABLE ONLY public.messages
+    ADD CONSTRAINT messages_foreign_pinned_by FOREIGN KEY (pinned_by) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE SET NULL;
+
+
+--
 -- Name: messages messages_foreign_reply_to_message_id; Type: FK CONSTRAINT; Schema: public; Owner: kodme
 --
 
@@ -3081,7 +3164,9 @@ VALUES
     ('00000000-0000-7000-0000-000000000015', 'channel_moderator_post',     'Модератор: постинг в режиме админов',   'channel', false, now()),
     ('00000000-0000-7000-0000-000000000016', 'channel_moderator_restrict', 'Модератор: ограничение участников',    'channel', false, now()),
     ('00000000-0000-7000-0000-000000000017', 'channel_moderator_invite',   'Модератор: приглашение участников',    'channel', false, now()),
-    ('00000000-0000-7000-0000-000000000018', 'channel_moderator_pin',      'Модератор: закрепление сообщений',     'channel', false, now())
+    ('00000000-0000-7000-0000-000000000018', 'channel_moderator_pin',      'Модератор: закрепление сообщений',     'channel', false, now()),
+    ('00000000-0000-7000-0000-000000000019', 'channel_moderator_edit_info', 'Модератор: редактирование профиля',    'channel', false, now()),
+    ('00000000-0000-7000-0000-000000000020', 'channel_moderator_topics',    'Модератор: управление темами',         'channel', false, now())
 ON CONFLICT (name, scope) DO NOTHING;
 
 -- =============================================================================
@@ -3094,6 +3179,8 @@ VALUES
     ('00000000-0000-7000-0000-000000000101', 'channels.create',    'channels', 'Создание сущностей',   'Создание каналов, групп и тем'),
     ('00000000-0000-7000-0000-000000000102', 'channels.manage',    'channels', 'Управление',           'Настройки, аватары, удаление сущности'),
     ('00000000-0000-7000-0000-000000000103', 'groups.moderate',    'groups',   'Модерация группы',     'Назначение и права модераторов'),
+    ('00000000-0000-7000-0000-000000000104', 'channels.edit_info',   'channels', 'Редактирование профиля', 'Название, описание и аватар сущности'),
+    ('00000000-0000-7000-0000-000000000105', 'groups.manage_topics', 'groups',   'Управление темами',      'Создание, переименование и удаление тем группы'),
 
     -- Сообщения и участники: права модератора канала
     ('00000000-0000-7000-0000-000000000111', 'messages.delete',    'messages', 'Удаление чужих',       'Удаление сообщений других участников'),
@@ -3140,7 +3227,9 @@ FROM (VALUES
     ('channel_moderator_post',      'messages.post'),
     ('channel_moderator_restrict',  'members.restrict'),
     ('channel_moderator_invite',    'members.invite'),
-    ('channel_moderator_pin',       'messages.pin')
+    ('channel_moderator_pin',       'messages.pin'),
+    ('channel_moderator_edit_info', 'channels.edit_info'),
+    ('channel_moderator_topics',    'groups.manage_topics')
 ) AS rp(role_name, permission_code)
 JOIN public._roles r ON r.name = rp.role_name AND r.scope = 'channel'
 JOIN public._permissions p ON p.code = rp.permission_code

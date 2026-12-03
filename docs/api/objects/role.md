@@ -119,6 +119,8 @@
 | `channel_moderator_restrict` | `members.restrict` |
 | `channel_moderator_invite` | `members.invite` |
 | `channel_moderator_pin` | `messages.pin` |
+| `channel_moderator_edit_info` | `channels.edit_info` |
+| `channel_moderator_topics` | `groups.manage_topics` |
 | `channel_member` | прав нет — участник по умолчанию (`is_default`) |
 
 Канальные роли наследуются темой от своей родительской группы: назначение в
@@ -145,6 +147,12 @@
 | `can_restrict_members` | `members.restrict` |
 | `can_invite_users` | `members.invite` |
 | `can_pin_messages` | `messages.pin` |
+| `can_edit_info` | `channels.edit_info` |
+| `can_manage_topics` | `groups.manage_topics` |
+
+`can_edit_info` — право редактировать название, описание и аватар сущности;
+`can_manage_topics` — право создавать, переименовывать и удалять темы
+группы.
 
 Изменить права модератора можно событиями `[group]: add moderator` и
 `[group]: save moderator settings` (см. [groups](../websocket/client-to-server/groups.md)).

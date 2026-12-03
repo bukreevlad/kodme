@@ -22,6 +22,9 @@
   "is_moderator": false,
   "is_commenting": true,
   "count_comments": 3,
+  "is_pinned": false,
+  "pinned_at": null,
+  "pinned_by": null,
   "display_name": "Мой канал",
   "avatar": null,
   "attachments": [],
@@ -41,6 +44,7 @@
 | `channel_id` | `UUIDv7` | Канал. |
 | `author_id` | `UUIDv7` | Автор сообщения. |
 | `author_is_blocked` | `boolean` | Забанен ли автор в канале модерацией. |
+| `author_is_muted` | `boolean` | Замучен ли автор в канале модерацией (не может писать до конца срока мута). |
 | `created_at` | `ISO 8601` | Дата отправки. |
 | `edited_at` | `ISO 8601 \| null` | Дата редактирования. |
 | `text` | `string` | Текст (HTML-экранирован сервером). |
@@ -57,6 +61,9 @@
 | `is_moderator` | `boolean` | Автор — модератор канала. |
 | `is_commenting` | `boolean \| null` | Личный флаг комментирования поста: `null` — пост наследует `channels.is_commenting`, `false` — комментарии под постом выключены отдельно, `true` — включены отдельно (меняется через `[comment]: update post commenting`). Эффективно комментировать можно, когда `channels.is_commenting && is_commenting !== false`. |
 | `count_comments` | `int` | Кол-во комментариев под постом. Считается на лету при загрузке сообщений; для каналов с `channel_kind ≠ "channel"` всегда `0`. Обновляется событиями `[comment]: new` / `[comment]: remove`. |
+| `is_pinned` | `boolean` | Закреплено ли сообщение. |
+| `pinned_at` | `ISO 8601 \| null` | Момент закрепления. |
+| `pinned_by` | `UUIDv7 \| null` | Кто закрепил. |
 | `display_name` | `string` | Отображаемое имя автора. |
 | `avatar` | [File](./file.md) \| `null` | Аватар автора (для канала `channel_kind: "channel"` — аватар канала). |
 | `attachments` | [File](./file.md)[] | Вложения. |
