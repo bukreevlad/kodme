@@ -1,6 +1,7 @@
 # broadcasts — трансляции
 
-События раздела `[broadcast]`. Трансляция связана с медиасервером (RTMP/WebRTC) и чатом на базе канала `kind: "cast_chat"`.
+События раздела `[broadcast]`. Модуль включается флагом `server.modules.videos.broadcasts` в `config.yaml`.
+Трансляция связана с медиасервером (RTMP/WebRTC) и чатом на базе канала `kind: "cast_chat"`.
 Основной объект — [Broadcast](../../objects/broadcast.md).
 
 ## `[broadcast]: create` — создать трансляцию

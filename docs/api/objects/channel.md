@@ -81,13 +81,13 @@
 | `notifications` | `{ mode }` \| `null` | Подписка на уведомления этой сущности для текущего пользователя: `mode` — `"all"` \| `"none"` \| `"mentions"`; `null` — подписки нет (пользователь не подписчик), push-уведомления не приходят. Подписка создаётся при вступлении в сущность, режим меняется событиями enable/disable notify. |
 | `is_subscribed` | `boolean` | Подписан ли текущий пользователь. |
 | `display_user_id` | `UUIDv7 \| null` | Собеседник (для диалогов). |
-| `display_last_action_at` | `ISO 8601 \| null` | Активность собеседника (в `get_data`). |
+| `display_last_action_at` | `ISO 8601 \| null` | Активность собеседника (в `get_data`; обновляется событием `user_online_status`). |
 | `display_privacy_*` | `string \| null` | Приватности собеседника (для диалогов). |
 | `display_last_read_id` | `UUIDv7 \| null` | Позиция прочитанного собеседником (диалоги). |
 | `main_folders_ids` | `UUIDv7[]` | Папки, куда добавлен канал. |
 | `display_name` | `string` | Отображаемое имя. |
 | `avatar` | [File](./file.md) \| `null` | Аватар. |
-| `display_user_is_online` | `boolean \| null` | Собеседник онлайн (диалоги). |
+| `display_user_is_online` | `boolean \| null` | Собеседник онлайн (диалоги; обновляется событием `user_online_status`). |
 | `last_message` | [Message](./message.md) \| `null` | Последнее сообщение. |
 | `topics` | `Channel[]` | Темы (только для групп, `kind: "group"`). |
 | `bots` | `{ id, commands }[]` | Боты канала и их команды. |

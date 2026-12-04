@@ -29,7 +29,7 @@
 | [Role](./role.md) | Роль, право и назначение роли (модель разрешений). | `role_id` пользователя, права модератора канала. |
 | [Broadcast](./broadcast.md) | Трансляция. | `[broadcast]`. |
 | [Video](./video.md) | Видео в библиотеке. | `[video]`. |
-| [VideoPlaylist](./video_playlist.md) | Плейлист видео. | `[playlist]`. |
+| [VideoPlaylist](./video_playlist.md) | Плейлист видео. | `[video-playlist]`. |
 | [Track](./track.md) | Трек в библиотеке. | `[music]`. |
 | [MusicPlaylist](./music_playlist.md) | Музыкальный плейлист. | `[music-playlist]`. |
 | [Meet](./meet.md) | Конференция. | `[meet]`. |

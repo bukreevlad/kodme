@@ -1,7 +1,8 @@
 # music-playlists — музыкальные плейлисты
 
 События раздела `[music-playlist]`: плейлисты музыкальной библиотеки —
-упорядоченные списки треков. Основной объект —
+упорядоченные списки треков. Модуль включается флагом
+`server.modules.music.playlists` в `config.yaml`. Основной объект —
 [MusicPlaylist](../../objects/music_playlist.md). Треки — в
 [music.md](./music.md).
 

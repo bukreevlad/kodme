@@ -1,7 +1,8 @@
 # video-playlists — плейлисты видео
 
-События раздела `[playlist]`: плейлисты видео-библиотеки — упорядоченные
-списки видео. Основной объект — [VideoPlaylist](../../objects/video_playlist.md).
+События раздела `[video-playlist]`: плейлисты видео-библиотеки — упорядоченные
+списки видео. Модуль включается флагом `server.modules.videos.playlists`
+в `config.yaml`. Основной объект — [VideoPlaylist](../../objects/video_playlist.md).
 Видео — в [videos.md](./videos.md).
 
 ## `[video-playlist]: create` — создать плейлист

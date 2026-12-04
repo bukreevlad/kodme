@@ -99,7 +99,14 @@
     "bitrates": { "min": 200000, "max": 1500000 },
     "ice_servers": [ { "urls": ["stun:..."], "username": "...", "credential": "..." } ]
   },
-  "modules": { "calls": true, "broadcasts": true, "meets": true },
+  "modules": {
+    "user_registration": { "enabled": true, "default_role": "" },
+    "videos": { "enabled": true, "broadcasts": true, "video": true, "playlists": true },
+    "music": { "enabled": true, "playlists": true },
+    "meets": true, "bots": true, "calls": true, "channels": true, "groups": true,
+    "dialogs": true, "themes": true, "cloud": true, "stickers": true, "comments": true,
+    "secret_chats": true, "secret_calls": true
+  },
   "limits": {
     "files": { "max_size_bytes": 524288000, "max_files_per_message": 10, "max_file_name_length": 255, "max_metadata_bytes": 65536 },
     "messages": { "text_max_length": 4096, "max_buttons": 10, "max_buttons_per_row": 5, "max_button_text_length": 64 },
@@ -113,6 +120,10 @@
 
 - `ice_servers` генерируются **индивидуально для пользователя** (логин/пароль)
   — единственное место, откуда клиент получает ICE-серверы.
+- `modules` — переключатели функциональных модулей платформы: `false` — модуль
+  выключен, его события WebSocket не регистрируются. Разделы `videos` и `music`
+  вложенные: `enabled` — раздел целиком, остальные ключи — его подразделы
+  (трансляции, видео, плейлисты).
 - `limits` — пределы платформы: размеры и количество файлов, длина текста и
   кнопок, лимиты стикеров. Это единственное место, откуда клиент берёт
   «сколько можно»: ответы `get upload attach url` / `get upload sticker url`

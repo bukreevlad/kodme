@@ -782,6 +782,9 @@ CREATE TABLE public.membership (
     banned_at timestamp with time zone,
     subscribed_at timestamp with time zone NOT NULL,
     invite_id uuid,
+    muted_until timestamp with time zone,
+    ban_reason character varying(255),
+    mute_reason character varying(255),
     CONSTRAINT membership_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'stickerpak'::character varying, 'video'::character varying, 'playlist'::character varying, 'music_track'::character varying, 'music_playlist'::character varying])::text[])))
 );
 
@@ -809,7 +812,9 @@ CREATE TABLE public.messages (
     entities jsonb DEFAULT '[]'::jsonb CONSTRAINT posts_entities_not_null NOT NULL,
     action_type character varying,
     action_payload jsonb,
-    random_id uuid
+    random_id uuid,
+    pinned_at timestamp with time zone,
+    pinned_by uuid
 );
 
 

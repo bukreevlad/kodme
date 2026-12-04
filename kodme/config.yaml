@@ -158,9 +158,14 @@ server:
     user_registration:
       enabled: true
       default_role: ""
-    broadcasts: true # Трансляции / Стримы
-    videos: true # Видео: библиотека видео и плейлистов
-    music: true # Музыка: библиотека треков и музыкальных плейлистов
+    videos:
+      enabled: true # Раздел «Видео»: кнопка меню и WS-события подразделов
+      broadcasts: true # Трансляции / Стримы
+      video: true # Видео: библиотека видео
+      playlists: true # Видеоплейлисты
+    music:
+      enabled: true # Раздел «Музыка»: кнопка меню и WS-события подразделов
+      playlists: true # Музыкальные плейлисты
     meets: true # Конференции / Встречи
     bots: true # Платформа ботов
     calls: true # P2P звонки

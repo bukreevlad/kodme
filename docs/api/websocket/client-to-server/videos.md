@@ -1,6 +1,7 @@
 # videos — видео
 
 События раздела `[video]`: загруженные видео пользовательской библиотеки.
+Модуль включается флагом `server.modules.videos.video` в `config.yaml`.
 Основной объект — [Video](../../objects/video.md). Трансляции описаны в
 [broadcasts.md](./broadcasts.md), плейлисты — в [video-playlists.md](./video-playlists.md).
 

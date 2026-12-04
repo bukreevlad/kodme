@@ -1,6 +1,7 @@
 # music — треки
 
 События раздела `[music]`: загруженные треки пользовательской библиотеки.
+Модуль включается флагом `server.modules.music.enabled` в `config.yaml`.
 Основной объект — [Track](../../objects/track.md). Плейлисты описаны в
 [music-playlists.md](./music-playlists.md).
 
