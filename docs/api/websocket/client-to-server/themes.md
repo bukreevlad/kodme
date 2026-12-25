@@ -5,13 +5,13 @@
 ## `[theme]: create` — создать тему
 
 ```json
-{ "name": "Тёмная", "style": "{ \"colors\": { ... } }", "is_public": false }
+{ "name": "Тёмная", "colors": { "--bg-color": "#1e1e2e", "--text-color": "#cdd6f4" }, "is_public": false }
 ```
 
 | Поле | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
 | `name` | `string` | — | Название, `^[\p{sc=Cyrillic}\p{sc=Common}\p{sc=Latin}]{2,128}$`. |
-| `style` | `string` | — | Стиль темы (обязателен). |
+| `colors` | `object` | — | Цвета темы (обязательны), см. [Theme → Цвета темы](../../objects/theme.md#цвета-темы-colors). |
 | `is_public` | `boolean` | `true` | Публичность. |
 
 Ответ: `{ "theme_id": "UUIDv7" }`.
@@ -19,7 +19,7 @@
 ## `[theme]: save` — сохранить/изменить тему
 
 ```json
-{ "name": "Тёмная", "style": "...", "is_public": false, "theme_id": "UUIDv7" }
+{ "name": "Тёмная", "colors": { "--bg-color": "#1e1e2e", "--text-color": "#cdd6f4" }, "is_public": false, "theme_id": "UUIDv7" }
 ```
 
 Ответ — пустой.
@@ -37,7 +37,11 @@
 {
   "id": "UUIDv7",
   "name": "Тёмная",
-  "style": "{ ... }",
+  "colors": {
+    "--bg-color": "#1e1e2e",
+    "--text-color": "#cdd6f4",
+    "--color-brand": "#cba6f7"
+  },
   "created_at": "2026-09-21T12:34:56.789Z",
   "edited_at": null,
   "author_id": "UUIDv7",

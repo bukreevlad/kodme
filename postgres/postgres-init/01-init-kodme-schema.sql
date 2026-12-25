@@ -1050,7 +1050,7 @@ CREATE TABLE public.themes (
     id uuid NOT NULL,
     author_id uuid NOT NULL,
     name character varying(64) NOT NULL,
-    style text NOT NULL,
+    colors jsonb NOT NULL DEFAULT '{}'::jsonb,
     is_public boolean DEFAULT true CONSTRAINT themes_public_not_null NOT NULL,
     created_at timestamp with time zone CONSTRAINT themes_date_created_not_null NOT NULL,
     edited_at timestamp with time zone,
