@@ -177,6 +177,9 @@ services:
       RIVULET_MEMORY_CACHE_SIZE: "536870912"
       RIVULET_MEM_LIMIT: "1073741824"
       RIVULET_DISABLE_WEBTORRENT: "1"
+      # Разрешаем запросы с именем сервиса в compose-сети (kodme → rivulet-engine);
+      # по умолчанию движок принимает только localhost/127.0.0.1
+      RIVULET_ALLOWED_HOSTS: "127.0.0.1,localhost,rivulet-engine"
       RIVULET_TORRENT_IDLE_TIMEOUT: "180"
       RIVULET_HLS_SESSION_TTL: "120"
       RIVULET_HLS_WORK_DIR: /data/hls
