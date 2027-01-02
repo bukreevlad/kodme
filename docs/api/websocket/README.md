@@ -70,6 +70,7 @@
 | [bots](./client-to-server/bots.md) | Боты. |
 | [bots-apps](./client-to-server/bots-apps.md) | Мини-приложения ботов. |
 | [themes](./client-to-server/themes.md) | Темы оформления. |
+| [torrents-media](./client-to-server/torrents-media.md) | Торренты (вкладка «Торренты»). |
 | [storage](./client-to-server/storage.md) | Обработка файлов. |
 | [comments](./client-to-server/comments.md) | Комментарии под постами сообществ, реакции, вложения. |
 | [comments-members](./client-to-server/comments-members.md) | Позиция возврата в ветку комментариев. |

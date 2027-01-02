@@ -163,6 +163,7 @@ server:
       broadcasts: true # Трансляции / Стримы
       video: true # Видео: библиотека видео
       playlists: true # Видеоплейлисты
+      torrents: true # Торренты (вкладка раздела «Видео»)
     music:
       enabled: true # Раздел «Музыка»: кнопка меню и WS-события подразделов
       playlists: true # Музыкальные плейлисты
@@ -178,6 +179,17 @@ server:
     comments: true # Комментарии к постам в сообществах
     secret_chats: true # Секретные чаты (WebRTC P2P)
     secret_calls: true # Секретные звонки (WebRTC P2P)
+
+  # ---------------------------------------------------------------------------
+  # Торренты
+  # ---------------------------------------------------------------------------
+  # Потоковое воспроизведение торрентов — вкладка «Торренты» раздела «Видео»
+  # (работает только при включённом modules.videos.torrents)
+  torrents:
+    access: owner # owner — только владелец инстанса | all — все пользователи
+    engine_api: "http://rivulet-engine:11470" # Адрес API Rivulet Engine (внутри compose-сети)
+    engine_token: "" # Токен API Rivulet Engine (X-Rivulet-Token; пусто — без токена)
+    tmdb_token: "" # Токен TMDB (API Read Access Token; пусто — метаданные фильмов не запрашиваются)
 
   # ---------------------------------------------------------------------------
   # Push-уведомления
@@ -231,6 +243,7 @@ server:
       issuer: "kodme"
       audience: "storage-server"
       download_files_token_expiry: "5m" # Токен на скачивание файла
+      stream_files_token_expiry: "12h" # Токен на потоковое чтение видео
 
     # Токены доступа к онлайн-трансляциям
     broadcasts:

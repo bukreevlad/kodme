@@ -51,6 +51,8 @@ Push-кадры не имеют `callbackId` и не требуют ответа
 | `[call]: incoming` / `[call]: declined` | [calls.md](./calls.md) |
 | `[secret-chat]: incoming` / `accepted` / `signal` / `closed` / `presence` | [secret-chats.md](./secret-chats.md) |
 | `[secret-call]: signal` | [secret-calls.md](./secret-calls.md) |
+| `[torrents-media]: torrent updated` — обновление карточки торрента (метаданные magnet, файлы) | [torrents-media.md](./torrents-media.md) |
+| `[torrents-media]: stream updated` — уточнение звуковых дорожек и медиаданных файла после фоновой пробы | [torrents-media.md](./torrents-media.md) |
 
 Прогресс загрузки файлов **не пушится**: шкалу клиент считает сам из своих
 XHR-запросов к S3, сервер хранит только отметки

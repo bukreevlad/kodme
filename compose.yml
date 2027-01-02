@@ -165,6 +165,33 @@ services:
       - data
 
   # -----------------------------------
+  # 6.2. Движок торрентов вкладки «Торренты» — Rivulet Engine
+  #   API доступен только внутри compose-сети (kodme → rivulet-engine:11470);
+  #   ffmpeg Rivulet читает поток торрента с собственного loopback-URL.
+  rivulet-engine:
+    image: ghcr.io/rivulet-kodi/rivulet-engine:latest
+    container_name: rivulet-engine
+    restart: always
+    environment:
+      APP_PATH: /data
+      RIVULET_MEMORY_CACHE_SIZE: "536870912"
+      RIVULET_MEM_LIMIT: "1073741824"
+      RIVULET_DISABLE_WEBTORRENT: "1"
+      RIVULET_TORRENT_IDLE_TIMEOUT: "180"
+      RIVULET_HLS_SESSION_TTL: "120"
+      RIVULET_HLS_WORK_DIR: /data/hls
+      RIVULET_HLS_MAX_SESSIONS: "16"
+      RIVULET_HLS_SEGMENT_CACHE_BYTES: "536870912"
+      RIVULET_HLS_PRIVATE_ALLOW: "127.0.0.1,localhost,rivulet-engine"
+      RIVULET_TRANSCODE_CONCURRENCY: "2"
+      RIVULET_CREATE_METADATA_TIMEOUT: "30"
+      RIVULET_HLS_SUBTITLE_TIMEOUT: "240s"
+    volumes:
+      - rivulet-data:/data
+    networks:
+      - app  # kodme → rivulet-engine:11470; наружу порт не публикуется
+
+  # -----------------------------------
   # 7. Сервис для Nginx
   nginx:
     image: docker.io/nginx:alpine
@@ -172,6 +199,8 @@ services:
     depends_on:
       - ovenmediaengine
       - seaweedfs
+      # rivulet-engine адресуется по имени в upstream (медиа торрентов)
+      - rivulet-engine
     mem_limit: 256m  # Лимит памяти
     networks:
       - app
@@ -240,4 +269,5 @@ networks:
         - subnet: 10.90.1.0/24
 
 volumes:
-  postgres-data: {}  # База данных
+  postgres-data: {}
+  rivulet-data: {}  # Кэш Rivulet Engine (HLS-сегменты и временные данные)

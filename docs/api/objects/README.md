@@ -30,6 +30,7 @@
 | [Broadcast](./broadcast.md) | Трансляция. | `[broadcast]`. |
 | [Video](./video.md) | Видео в библиотеке. | `[video]`. |
 | [VideoPlaylist](./video_playlist.md) | Плейлист видео. | `[video-playlist]`. |
+| [Torrent](./torrent.md) | Торрент в коллекции пользователя. | `[torrents-media]`. |
 | [Track](./track.md) | Трек в библиотеке. | `[music]`. |
 | [MusicPlaylist](./music_playlist.md) | Музыкальный плейлист. | `[music-playlist]`. |
 | [Meet](./meet.md) | Конференция. | `[meet]`. |

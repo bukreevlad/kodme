@@ -52,3 +52,6 @@
 | `POST` | `/auth/passkey/login/begin` | Вход по ключу доступа (Passkey): challenge, шаг 1. | [auth.md](./auth.md) |
 | `POST` | `/auth/passkey/login/finish` | Вход по ключу доступа (Passkey): проверка и токены, шаг 2. | [auth.md](./auth.md) |
 | `GET` | `/storage/:document` | Скачивание файла. | [storage.md](./storage.md) |
+| `GET` | `/torrents-media/stream/:file_id` | Потоковое чтение файла торрента (HTTP Range). | [torrents-media.md](./torrents-media.md) |
+| `GET` | `/torrents-media/hls/:file_id/*` | HLS-плейлисты и сегменты файла торрента. | [torrents-media.md](./torrents-media.md) |
+| `GET` | `/torrents-media/subtitles/:file_id` | Субтитры файла торрента (WebVTT). | [torrents-media.md](./torrents-media.md) |

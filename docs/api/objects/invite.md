@@ -4,7 +4,7 @@
 {
   "id": "UUIDv7",
   "entity_id": "UUIDv7",
-  "entity_type": "channel",
+  "entity_type": "torrent",
   "owner_id": "UUIDv7",
   "name": "Для друзей",
   "link": "abc123",
@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | `id` | `UUIDv7` | Id приглашения. |
 | `entity_id` | `UUIDv7` | Приглашаемый ресурс. |
-| `entity_type` | `string` | `"channel"` \| `"broadcast"` \| `"meet"`. |
+| `entity_type` | `string` | `"channel"` \| `"broadcast"` \| `"meet"` \| `"video"` \| `"playlist"` \| `"music_track"` \| `"music_playlist"` \| `"torrent"`. |
 | `owner_id` | `UUIDv7` | Создатель. |
 | `name` | `string` | Название приглашения. |
 | `link` | `string` | Значение ссылки-приглашения (передаётся как `invite`). |

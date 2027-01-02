@@ -49,6 +49,7 @@
 - [bots.md](./bots.md) — боты.
 - [bots-apps.md](./bots-apps.md) — мини-приложения ботов.
 - [themes.md](./themes.md) — темы.
+- [torrents-media.md](./torrents-media.md) — торренты (вкладка «Торренты»).
 - [stickers.md](./stickers.md) — стикер-паки (паки, стикеры, подписки).
 - [storage.md](./storage.md) — файлы.
 - [cloud.md](./cloud.md) — личное облако (папки, файлы, ссылки).

@@ -677,7 +677,7 @@ CREATE TABLE public.invites (
     count_uses integer DEFAULT 0 NOT NULL,
     entity_id uuid NOT NULL,
     entity_type character varying NOT NULL,
-    CONSTRAINT invites_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'video'::character varying, 'playlist'::character varying, 'music_track'::character varying, 'music_playlist'::character varying])::text[])))
+    CONSTRAINT invites_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'video'::character varying, 'playlist'::character varying, 'music_track'::character varying, 'music_playlist'::character varying, 'torrent'::character varying])::text[])))
 );
 
 
@@ -785,7 +785,7 @@ CREATE TABLE public.membership (
     muted_until timestamp with time zone,
     ban_reason character varying(255),
     mute_reason character varying(255),
-    CONSTRAINT membership_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'stickerpak'::character varying, 'video'::character varying, 'playlist'::character varying, 'music_track'::character varying, 'music_playlist'::character varying])::text[])))
+    CONSTRAINT membership_entity_type_check CHECK (((entity_type)::text = ANY ((ARRAY['channel'::character varying, 'meet'::character varying, 'broadcast'::character varying, 'stickerpak'::character varying, 'video'::character varying, 'playlist'::character varying, 'music_track'::character varying, 'music_playlist'::character varying, 'torrent'::character varying])::text[])))
 );
 
 
@@ -3133,10 +3133,84 @@ REVOKE USAGE ON SCHEMA public FROM PUBLIC;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 51ylAEdA98J6HaOR5snhK7HFkqgw4XuZMZ23cV6aZH9oJs7jWqNPv2DWWNMBR7f
 
 
 -- =============================================================================
+-- =============================================================================
+-- Торренты: таблицы torrents_media* —
+-- торренты, файлы, прогресс просмотра и шаринг доступа. Владельцы и шаринг
+-- проверяются в services/access. Идемпотентно (CREATE ... IF NOT EXISTS).
+-- =============================================================================
+
+CREATE TABLE IF NOT EXISTS public.torrents_media (
+    id uuid NOT NULL,
+    owner_id uuid NOT NULL,
+    info_hash text NOT NULL,
+    name text NOT NULL,
+    source text NOT NULL DEFAULT '',
+    total_size bigint NOT NULL DEFAULT 0,
+    status text NOT NULL DEFAULT 'queued',
+    poster_file text NULL,
+    poster_document_id uuid NULL,
+    tmdb_id integer NULL,
+    created_at timestamp with time zone NOT NULL,
+    updated_at timestamp with time zone NOT NULL,
+    CONSTRAINT torrents_media_pkey PRIMARY KEY (id),
+    CONSTRAINT torrents_media_unique_info_hash UNIQUE (info_hash),
+    CONSTRAINT torrents_media_check_status CHECK (status IN ('queued', 'ready', 'error')),
+    CONSTRAINT torrents_media_foreign_owner_id FOREIGN KEY (owner_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT torrents_media_foreign_poster_document_id FOREIGN KEY (poster_document_id) REFERENCES public.documents(id) ON UPDATE CASCADE ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.torrents_media_files (
+    id uuid NOT NULL,
+    torrent_id uuid NOT NULL,
+    file_index integer NOT NULL,
+    path text NOT NULL,
+    size bigint NOT NULL DEFAULT 0,
+    duration_ms integer NULL,
+    video_meta jsonb NULL,
+    is_video boolean NOT NULL DEFAULT false,
+    created_at timestamp with time zone NOT NULL,
+    updated_at timestamp with time zone NOT NULL,
+    CONSTRAINT torrents_media_files_pkey PRIMARY KEY (id),
+    CONSTRAINT torrents_media_files_unique_torrent_index UNIQUE (torrent_id, file_index),
+    CONSTRAINT torrents_media_files_foreign_torrent_id FOREIGN KEY (torrent_id) REFERENCES public.torrents_media(id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS public.torrents_media_watches (
+    user_id uuid NOT NULL,
+    file_id uuid NOT NULL,
+    position_ms integer NOT NULL DEFAULT 0,
+    finished boolean NOT NULL DEFAULT false,
+    updated_at timestamp with time zone NOT NULL,
+    CONSTRAINT torrents_media_watches_pkey PRIMARY KEY (user_id, file_id),
+    CONSTRAINT torrents_media_watches_foreign_user_id FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT torrents_media_watches_foreign_file_id FOREIGN KEY (file_id) REFERENCES public.torrents_media_files(id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS public.torrents_media_access (
+    torrent_id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    CONSTRAINT torrents_media_access_pkey PRIMARY KEY (torrent_id, user_id),
+    CONSTRAINT torrents_media_access_foreign_torrent_id FOREIGN KEY (torrent_id) REFERENCES public.torrents_media(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT torrents_media_access_foreign_user_id FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS public.torrents_media_cleanup (
+    torrent_id uuid NOT NULL,
+    folder_path text NOT NULL,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT torrents_media_cleanup_primary_torrent_id PRIMARY KEY (torrent_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_torrents_media_owner_id ON public.torrents_media USING btree (owner_id, id);
+CREATE INDEX IF NOT EXISTS idx_torrents_media_created_at ON public.torrents_media USING btree (created_at);
+CREATE INDEX IF NOT EXISTS idx_torrents_media_files_torrent_id ON public.torrents_media_files USING btree (torrent_id, file_index);
+CREATE INDEX IF NOT EXISTS idx_torrents_media_watches_user ON public.torrents_media_watches USING btree (user_id, updated_at);
+CREATE INDEX IF NOT EXISTS idx_torrents_media_access_user ON public.torrents_media_access USING btree (user_id);
+
 -- Базовые данные RBAC: роли по умолчанию (пользователь, администратор, бот и
 -- канальные роли), права и их назначения. Без них свежая база неработоспособна:
 -- роль при регистрации и проверки прав ссылаются на эти строки.
@@ -3295,3 +3369,4 @@ WHERE r.name = 'user' AND r.scope = 'platform' AND r.is_default = true
 
 COMMIT;
 
+\unrestrict 51ylAEdA98J6HaOR5snhK7HFkqgw4XuZMZ23cV6aZH9oJs7jWqNPv2DWWNMBR7f

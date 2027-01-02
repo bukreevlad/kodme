@@ -120,6 +120,7 @@ graph LR
 
     K --> DB[(PostgreSQL)]
     K --> MW[kodme-media-worker]
+    K --> RIV[rivulet-engine<br/>торрент-движок]
     K --> LK
     K --> OME
     LK --> R[(Redis)]
@@ -130,6 +131,7 @@ graph LR
 | `nginx` | `nginx:alpine` | HTTPS, веб-клиент, проксирование API и медиа |
 | `kodme` | `ghcr.io/bukreevlad/kodme` | сервер платформы (API, WebSocket, боты) |
 | `kodme-media-worker` | `ghcr.io/bukreevlad/kodme` | обработка вложений (превью, транскодинг) |
+| `rivulet-engine` | `ghcr.io/rivulet-kodi/rivulet-engine` | движок торрентов вкладки «Торренты» (HLS, аудио/субтитры) |
 | `db` | `postgres:18` | база данных платформы |
 | `redis` | `redis:7` | кэш и координация LiveKit |
 | `seaweedfs` | `seaweedfs` | объектное хранилище S3 (файлы, обложки, медиа) |
@@ -378,7 +380,8 @@ Podman. Для Docker удалите эту строку (права на фай
 Данные платформы — это база PostgreSQL и объектное хранилище. Бэкап базы и
 восстановление описаны в [`Управление.md`](Управление.md); папки
 `seaweedfs/data/`, `redis/data/`, `nginx/ssl/` сохраняйте вместе с бэкапом
-базы.
+базы; том `rivulet-data` (кэш HLS-сессий Rivulet Engine) можно пересоздать
+без потери данных.
 </details>
 
 ## 📄 Лицензия
